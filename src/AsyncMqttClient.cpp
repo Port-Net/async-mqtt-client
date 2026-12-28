@@ -54,10 +54,10 @@ AsyncMqttClient::AsyncMqttClient()
   _client.onPoll([](void* obj, AsyncClient* c) { (static_cast<AsyncMqttClient*>(obj))->_onPoll(); }, this);
   _client.setNoDelay(true);  // send small packets immediately (PINGREQ/DISCONN are only 2 bytes)
 #ifdef ESP32
-  sprintf(_generatedClientId, "esp32-%06llx", ESP.getEfuseMac());
+  snprintf(_generatedClientId, sizeof(_generatedClientId), "esp32-%06llx", ESP.getEfuseMac());
   _xSemaphore = xSemaphoreCreateMutex();
 #elif defined(ESP8266)
-  sprintf(_generatedClientId, "esp8266-%06x", ESP.getChipId());
+  snprintf(_generatedClientId, sizeof(_generatedClientId), "esp8266-%06x", ESP.getChipId());
 #endif
   _clientId = _generatedClientId;
 

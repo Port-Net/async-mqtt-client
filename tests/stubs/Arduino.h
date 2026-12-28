@@ -12,7 +12,8 @@ inline uint32_t millis() { return currentMillis; }
 struct IPAddress {};
 
 struct TestEsp {
-  uint64_t getEfuseMac() const { return 1; }
+  uint64_t efuseMac = 1;
+  uint64_t getEfuseMac() const { return efuseMac; }
   unsigned getChipId() const { return 1; }
   size_t getMaxAllocHeap() const { return 1000000; }
   size_t getMaxFreeBlockSize() const { return 1000000; }

@@ -118,7 +118,8 @@ class AsyncMqttClient {
   uint32_t _lastServerActivity;
   uint32_t _lastPingRequestTime;
 
-  char _generatedClientId[18 + 1];  // esp8266-abc123 and esp32-abcdef123456
+  // esp8266-abc123, esp32-abcdef123456, or esp32-abcdefffef123456 on chips with an 8 byte EUI-64 (ESP32-C6)
+  char _generatedClientId[22 + 1];
   IPAddress _ip;
   const char* _host;
   bool _useIp;
