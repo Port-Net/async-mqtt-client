@@ -664,6 +664,8 @@ void AsyncMqttClient::_onPubAck(uint16_t packetId) {
   }
 
   for (auto callback : _onPublishUserCallbacks) callback(packetId);
+
+  _handleQueue();  // publish confirmed, ready to send next queued item
 }
 
 void AsyncMqttClient::_onPubRec(uint16_t packetId) {
@@ -696,6 +698,8 @@ void AsyncMqttClient::_onPubComp(uint16_t packetId) {
   }
 
   for (auto callback : _onPublishUserCallbacks) callback(packetId);
+
+  _handleQueue();  // PUBREL confirmed, ready to send next queued item
 }
 
 void AsyncMqttClient::_sendPing() {

@@ -12,8 +12,14 @@
 #endif
 
 // Cap on bytes sitting in the outgoing queue. This is the actual backpressure.
+// Homie queues its whole config (300 topics and more) in one go when connecting, and
+// messages over the cap are dropped, so the cap is higher on ESP32 than upstream (8192).
 #ifndef MQTT_MAX_QUEUE_BYTES
+#ifdef ESP32
+#define MQTT_MAX_QUEUE_BYTES 49152
+#else
 #define MQTT_MAX_QUEUE_BYTES 8192
+#endif
 #endif
 
 #ifdef ESP32
